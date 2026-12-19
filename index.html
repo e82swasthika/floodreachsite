@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FloodReach | Flood Early Warning System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<!-- ================= FORECAST OUTLOOK ================= -->
+
+<section id="forecastOutlook" class="extra-section">
+    <h2>🌧️ Flood Forecast Outlook</h2>
+    <p>
+        Check upcoming rainfall conditions for your location
+        and understand possible weather-related flood risks.
+    </p>
+
+    <div class="forecast-search">
+        <input type="text" id="forecastLocation"
+               placeholder="Enter city or location">
+        <button onclick="getForecast()">Check Forecast</button>
+    </div>
+
+    <div class="forecast-periods">
+        <button onclick="showForecastPeriod(1)">1 Day</button>
+        <button onclick="showForecastPeriod(3)">3 Days</button>
+        <button onclick="showForecastPeriod(7)">7 Days</button>
+        <button onclick="showForecastPeriod(14)">14 Days</button>
+    </div>
+
+    <p id="forecastStatus"></p>
+    <div id="forecastResult"></div>
+
+    <p class="forecast-note">
+        Note: This is a weather-based rainfall outlook, not an
+        officially verified flood prediction or emergency warning.
+        Forecast confidence decreases further into the future.
+        Always follow official local weather and disaster-management alerts.
+    </p>
+</section>
+
+
+<!-- ================= ABOUT FLOODREACH ================= -->
+
+<section id="about" class="extra-section">
+    <h2>🌍 About FloodReach</h2>
+
+    <p>
+        FloodReach is an AI-powered flood risk forecasting
+        and last-mile early warning platform designed to
+        support communities with useful weather information,
+        location-based risk indicators and emergency resources.
+    </p>
+
+    <h3>🎯 Our Mission</h3>
+    <p>
+        To improve community preparedness by making flood-related
+        information easier to access and understand.
+    </p>
+
+    <h3>🚀 Our Vision</h3>
+    <p>
+        To build safer and better-prepared communities through
+        technology, awareness and timely information.
+    </p>
+
+    <h3>💻 Technologies Used</h3>
+
+    <div class="extra-grid">
+        <div class="extra-card">
+            <h4>HTML</h4>
+            <p>Creates the structure of the website.</p>
+        </div>
+
+        <div class="extra-card">
+            <h4>CSS</h4>
+            <p>Provides website design, colours and layout.</p>
+        </div>
+
+        <div class="extra-card">
+            <h4>JavaScript</h4>
+            <p>Handles interactive features and website logic.</p>
+        </div>
+
+        <div class="extra-card">
+            <h4>Leaflet.js</h4>
+            <p>Displays interactive maps.</p>
+        </div>
+
+        <div class="extra-card">
+            <h4>OpenStreetMap</h4>
+            <p>Provides map data.</p>
+        </div>
+
+        <div class="extra-card">
+            <h4>Open-Meteo API</h4>
+            <p>Provides weather forecast information.</p>
+        </div>
+
+        <div class="extra-card">
+            <h4>Nominatim API</h4>
+            <p>Converts location names into coordinates.</p>
+        </div>
+
+        <div class="extra-card">
+            <h4>OSRM</h4>
+            <p>Provides road route information.</p>
+        </div>
+    </div>
+
+    <h3>⭐ Key Advantages</h3>
+
+    <ul class="about-list">
+        <li>Multiple language support for better accessibility.</li>
+        <li>Location-based flood risk information.</li>
+        <li>Weather forecast outlook.</li>
+        <li>Interactive map and GPS location detection.</li>
+        <li>Nearby hospitals, schools and other facilities.</li>
+        <li>Emergency contact information.</li>
+        <li>Rescue request feature.</li>
+        <li>Simple and user-friendly interface.</li>
+    </ul>
+
+    <h3>🌐 Multilingual Accessibility</h3>
+    <p>
+        FloodReach supports multiple languages to help people
+        from different language backgrounds understand important
+        information and safety instructions.
+    </p>
+
+    <div class="about-highlight">
+        <h3>FloodReach – Early Warning, Safer Tomorrow.</h3>
+        <p>Prepared communities. Better awareness. Safer futures.</p>
+    </div>
+</section>
+
+
+<!-- ================= ASK QUESTIONS ================= -->
+
+<section id="askQuestions" class="extra-section">
+    <h2>❓ Ask Questions</h2>
+
+    <p>
+        Have questions about FloodReach? Select a common question
+        or type your own question below.
+    </p>
+
+    <div class="question-box">
+
+        <label for="commonQuestion">Common Questions</label>
+
+        <select id="commonQuestion"
+                onchange="answerCommonQuestion()">
+            <option value="">Select a question</option>
+            <option value="what">What is FloodReach?</option>
+            <option value="forecast">How does the forecast work?</option>
+            <option value="location">How do I check my location?</option>
+            <option value="map">How does the map work?</option>
+            <option value="hospital">How do I find nearby hospitals?</option>
+            <option value="rescue">How can I submit a rescue request?</option>
+            <option value="language">Does FloodReach support multiple languages?</option>
+            <option value="reliable">Is the forecast always accurate?</option>
+        </select>
+
+        <div id="commonAnswer" class="answer-box">
+            Your answer will appear here.
+        </div>
+
+        <hr>
+
+        <label for="visitorQuestion">Ask Your Own Question</label>
+
+        <textarea id="visitorQuestion"
+                  placeholder="Type your question here..."></textarea>
+
+        <button onclick="submitVisitorQuestion()">
+            Submit Question
+        </button>
+
+        <p id="questionStatus"></p>
+
+    </div>
+</section>
+
+
+<!-- ================= HELP CENTRE ================= -->
+
+<section id="helpCentre" class="extra-section">
+    <h2>🛟 FloodReach Help Centre</h2>
+
+    <p>
+        Follow these simple instructions to use FloodReach.
+    </p>
+
+    <div class="help-item">
+        <h3>1. Check Flood Risk</h3>
+        <p>Enter your location in the location checker and view the available risk information.</p>
+    </div>
+
+    <div class="help-item">
+        <h3>2. Detect Your Location</h3>
+        <p>Allow browser location permission and use the GPS feature to find your current location.</p>
+    </div>
+
+    <div class="help-item">
+        <h3>3. Explore the Map</h3>
+        <p>Use the interactive map to explore locations and available nearby facilities.</p>
+    </div>
+
+    <div class="help-item">
+        <h3>4. View Forecast Outlook</h3>
+        <p>Enter a location and select a forecast period to view upcoming rainfall information.</p>
+    </div>
+
+    <div class="help-item">
+        <h3>5. Find Nearby Facilities</h3>
+        <p>Search for available hospitals, schools and other mapped facilities.</p>
+    </div>
+
+    <div class="help-item">
+        <h3>6. Emergency Support</h3>
+        <p>Use emergency contact information for urgent situations. In India, call 112 for emergency assistance.</p>
+    </div>
+
+    <div class="help-item">
+        <h3>7. Change Language</h3>
+        <p>Use the language selector to change the website language, where translations are available.</p>
+    </div>
+
+    <div class="help-item">
+        <h3>8. Submit a Rescue Request</h3>
+        <p>Use the rescue request form to submit information through the configured system. A request is not confirmed as dispatched until an authorised team acknowledges it.</p>
+    </div>
+</section>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h2>🌊 FloodReach</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#location">Check Risk</a>
+            <a href="#map">Risk Map</a>
+            <a href="#safety">Safety</a>
+            <a href="#emergency">Emergency</a>
+            <a href="Request">Request</a>
+            <a href="#forecastOutlook">Forecast</a>
+            <a href="#about">About</a>
+            <a href="#askQuestions">Ask Questions</a>
+            <a href="#helpCentre">Help</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- WELCOME -->
+        <section class="welcome" id="home">
+            <h1>Welcome to FloodReach</h1>
+            <p>
+                Early Warning, Safer Tomorrow.
+                Stay informed. Stay safe.
+            </p>
+        </section>
+
+        <!-- LANGUAGE -->
+        <section class="card">
+            <h3>🌐 Choose Language</h3>
+
+            <select id="languageSelect"
+                onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="ta">தமிழ்</option>
+                <option value="hi">हिन्दी</option>
+                <option value="ml">മലയാളം</option>
+                <option value="te">తెలుగు</option>
+                <option value="kn">ಕನ್ನಡ</option>
+            </select>
+        </section>
+
+        <!-- ACCESSIBILITY -->
+        <section class="accessibility card">
+            <h3>Accessibility Settings</h3>
+
+            <button onclick="changeTextSize(1)">A+</button>
+            <button onclick="changeTextSize(-1)">A-</button>
+            <button onclick="resetTextSize()">Reset Text</button>
+            <button onclick="toggleContrast()">High Contrast</button>
+        </section>
+
+        <!-- LOCATION CHECKER -->
+        <section class="location-checker" id="location">
+
+            <h2 data-translate="locationTitle">
+                📍 Check Your Location's Flood Risk
+            </h2>
+
+            <p data-translate="locationDescription">
+                Enter your area to check its flood-risk level.
+            </p>
+
+            <input
+                type="text"
+                id="locationInput"
+                placeholder="Enter your location">
+
+            <button onclick="checkFloodRisk()">
+                Check Flood Risk
+            </button>
+
+            <button onclick="detectMyLocation()">
+                📍 Detect My Location
+            </button>
+
+            <div id="riskResult"></div>
+
+        </section>
+
+        <!-- FLOOD RISK MAP -->
+        <section class="map-section" id="map">
+
+            <h2 data-translate="mapTitle">
+                🗺️ Flood Risk Map
+            </h2>
+
+            <p>
+                Search your location or detect your current
+                location to view it on the map.
+            </p>
+
+            <div id="gpsMap"></div>
+            <div class="relief-section">
+    <h2>🏥 Nearby Relief Centres</h2>
+
+    <p>
+        Find mapped emergency shelters near your searched location.
+    </p>
+
+    <button onclick="findNearbyReliefCentres()">
+        Find Relief Centres
+    </button>
+
+    <div id="reliefResults">
+        Search a location first, then find nearby relief centres.
+    </div>
+</div>
+
+            <p class="map-note">
+                Map data provided by OpenStreetMap.
+            </p>
+
+        </section>
+
+        <!-- FLOOD SAFETY -->
+        <section class="safety-section" id="safety">
+
+            <h2>🛡️ Flood Safety Instructions</h2>
+
+            <div class="safety-cards">
+
+                <div class="safety-card">
+                    <h3>Before a Flood</h3>
+                    <p>
+                        Prepare emergency supplies.
+                        Monitor weather updates and
+                        follow official warnings.
+                    </p>
+                </div>
+
+                <div class="safety-card">
+                    <h3>During a Flood</h3>
+                    <p>
+                        Move to higher ground.
+                        Avoid walking or driving through
+                        flood water.
+                    </p>
+                </div>
+
+                <div class="safety-card">
+                    <h3>After a Flood</h3>
+                    <p>
+                        Avoid damaged electrical wires.
+                        Drink safe water and follow
+                        government instructions.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+        <!-- NEARBY PLACES SECTION -->
+<section id="nearbyPlaces" class="card">
+
+    <h2>📍 Nearby Important Places</h2>
+
+    <p>
+        Find hospitals, churches and schools near your searched location.
+    </p>
+
+    <button onclick="findNearbyPlaces()">
+        Find Nearby Places
+    </button>
+
+    <div id="nearbyPlacesResult">
+        Search a location first to find nearby places.
+    </div>
+
+</section>
+
+       <!-- EMERGENCY CONTACTS -->
+<section class="emergency-contact" id="emergency">
+
+    <h2>📞 Emergency Contacts</h2>
+
+    <p class="contact-note">
+        Important emergency helpline numbers for flood
+        and disaster assistance in Tamil Nadu.
+    </p>
+
+    <div class="emergency-contact-grid">
+
+        <!-- National Emergency -->
+        <div class="emergency-number-card">
+            <h3>🚨 National Emergency</h3>
+            <h1>112</h1>
+            <p>Police, Fire and Ambulance</p>
+            <a href="tel:112" class="call-button">📞 Call 112</a>
+        </div>
+
+        <!-- Police -->
+        <div class="emergency-number-card">
+            <h3>🚓 Police Control Room</h3>
+            <h1>100</h1>
+            <p>Police emergency assistance</p>
+            <a href="tel:100" class="call-button">📞 Call Police</a>
+        </div>
+
+        <!-- Ambulance -->
+        <div class="emergency-number-card">
+            <h3>🚑 Ambulance</h3>
+            <h1>108</h1>
+            <p>Medical and accident emergencies</p>
+            <a href="tel:108" class="call-button">📞 Call Ambulance</a>
+        </div>
+
+        <!-- Fire Service -->
+        <div class="emergency-number-card">
+            <h3>🚒 Fire & Rescue</h3>
+            <h1>101</h1>
+            <p>Fire and rescue assistance</p>
+            <a href="tel:101" class="call-button">📞 Call Fire Service</a>
+        </div>
+
+        <!-- State Disaster Control -->
+        <div class="emergency-number-card">
+            <h3>🌊 State Disaster Control</h3>
+            <h1>1070</h1>
+            <p>Tamil Nadu State Emergency Control Room</p>
+            <a href="tel:1070" class="call-button">📞 Call 1070</a>
+        </div>
+
+        <!-- District Disaster Control -->
+        <div class="emergency-number-card">
+            <h3>⚠️ District Disaster Control</h3>
+            <h1>1077</h1>
+            <p>District flood and disaster assistance</p>
+            <a href="tel:1077" class="call-button">📞 Call 1077</a>
+        </div>
+
+        <!-- Ambulance Alternative -->
+        <div class="emergency-number-card">
+            <h3>🏥 Ambulance Service</h3>
+            <h1>102</h1>
+            <p>National Ambulance Service</p>
+            <a href="tel:102" class="call-button">📞 Call 102</a>
+        </div>
+
+        <!-- Medical Helpline -->
+        <div class="emergency-number-card">
+            <h3>🩺 Medical Helpline</h3>
+            <h1>104</h1>
+            <p>Health service assistance</p>
+            <a href="tel:104" class="call-button">📞 Call 104</a>
+        </div>
+
+    </div>
+
+    <p class="contact-note">
+        In an emergency, call 112 for immediate assistance.
+        District disaster helpline numbers may vary by location.
+    </p>
+
+</section>
+
+        <!-- EMERGENCY ALERT -->
+        <section class="alert" id="emergencyAlert">
+
+            <h2 id="alertTitle">⚠️ Low Flood Risk</h2>
+
+            <p id="alertMessage">
+                Current flood risk is low.
+                Stay informed and stay safe.
+            </p>
+
+            <button onclick="playWarning()">
+                🔊 Play Voice Warning
+            </button>
+
+        </section>
+
+        <!-- FLOOD MONITORING DASHBOARD -->
+        <section id="dashboard">
+
+            <h2>📊 Flood Monitoring Dashboard</h2>
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>🌧️ Rainfall</h3>
+                    <h2 id="dashboardRainfall">45 mm</h2>
+                    <p>Forecast Rainfall</p>
+                </div>
+
+                <div class="card">
+                    <h3>🌊 Water Level</h3>
+                    <h2 id="dashboardWaterLevel">2.50 m</h2>
+                    <p>Simulated Water Level</p>
+                </div>
+
+                <div class="card">
+                    <h3>⚠️ Flood Risk</h3>
+                    <h2 id="dashboardFloodRisk">Low</h2>
+                    <p>Estimated Flood Risk</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 FloodReach |
+            Early Warning, Safer Tomorrow.
+        </p>
+    </footer>
+
+    <!-- Leaflet Map JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Your JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+<!-- RESCUE REQUEST SYSTEM -->
+<section class="rescue-section" id="rescue">
+
+    <h2>🚨 Emergency Rescue Request</h2>
+
+    <p>Submit an emergency assistance request.</p>
+
+    <form id="rescueForm">
+
+        <label>Your Name</label>
+        <input type="text" id="rescueName"
+            placeholder="Enter your name" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" id="rescuePhone"
+            placeholder="Enter contact number"
+            pattern="[0-9]{10}" required>
+
+        <label>Emergency Type</label>
+        <select id="rescueType" required>
+            <option value="">Select emergency</option>
+            <option value="Flood water entering home">Flood water entering home</option>
+            <option value="Trapped due to flooding">Trapped due to flooding</option>
+            <option value="Medical emergency">Medical emergency</option>
+            <option value="Evacuation assistance">Evacuation assistance</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Number of People</label>
+        <input type="number" id="rescuePeople"
+            min="1" max="1000" required>
+
+        <label>Current Location</label>
+        <input type="text" id="rescueLocation"
+            placeholder="Enter your location" required>
+
+        <button type="button" onclick="getRescueGPS()">
+            📍 Get My GPS Location
+        </button>
+
+        <p id="rescueGPSStatus"></p>
+
+        <label>Emergency Description</label>
+        <textarea id="rescueDescription"
+            placeholder="Describe the emergency"
+            required></textarea>
+
+        <button type="submit">
+            🚨 Submit Rescue Request
+        </button>
+
+    </form>
+
+    <div id="rescueResult"></div>
+
+    <div class="rescue-call">
+        <h3>Immediate Emergency?</h3>
+        <a href="tel:112">📞 Call 112 Now</a>
+    </div>
+
+</section>

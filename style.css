@@ -1,0 +1,783 @@
+/* =================================
+   FLOODREACH DASHBOARD DESIGN
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef6fb;
+    color: #18324b;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: #0878b9;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h2 {
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* MAIN */
+
+main {
+    padding: 30px 5%;
+}
+
+/* WELCOME */
+
+.welcome {
+    padding: 25px;
+}
+
+.welcome h1 {
+    color: #0878b9;
+    font-size: 36px;
+}
+
+.welcome p {
+    color: #52677a;
+    font-size: 18px;
+}
+
+/* CARDS */
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    color: #0878b9;
+    font-size: 30px;
+}
+
+.card p {
+    color: #65798a;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+/* BUTTONS */
+
+button {
+    background: #0878b9;
+    color: white;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #055985;
+    transform: translateY(-2px);
+}
+
+/* ACCESSIBILITY */
+
+.accessibility {
+    margin: 20px 0;
+}
+
+/* EMERGENCY ALERT */
+
+.alert {
+    background: #fff0e6;
+    border-left: 6px solid #e87525;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+/* LOCATION CHECKER */
+
+.location-checker {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.location-checker h2 {
+    color: #0878b9;
+}
+
+.location-checker input {
+    width: 100%;
+    max-width: 450px;
+    padding: 14px;
+    margin: 12px 0;
+    border: 2px solid #b8d5e8;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.location-checker input:focus {
+    outline: none;
+    border-color: #0878b9;
+}
+
+#riskResult {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #eef6fb;
+    line-height: 1.8;
+}
+
+#riskResult h2 {
+    color: #0878b9;
+}
+
+/* FLOOD RISK MAP */
+
+.map-section {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.map-section h2 {
+    color: #0878b9;
+}
+
+/* SINGLE MAP */
+
+#gpsMap {
+    width: 100%;
+    height: 450px;
+    margin-top: 20px;
+    border-radius: 12px;
+    border: 2px solid #b8d5e8;
+    z-index: 1;
+}
+
+/* MAP NOTE */
+
+.map-note {
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* FLOOD RISK LEGEND */
+
+.flood-legend {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    font-size: 14px;
+}
+
+.flood-legend span {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    border-radius: 50%;
+}
+
+/* FLOOD SAFETY */
+
+.safety-section {
+    margin: 30px 0;
+    padding: 25px;
+    background: #e8f4fb;
+    border-radius: 14px;
+}
+
+.safety-section h2 {
+    color: #0878b9;
+    margin-bottom: 20px;
+}
+
+.safety-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.safety-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-top: 5px solid #0878b9;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.safety-card h3 {
+    color: #0878b9;
+}
+
+.safety-card p {
+    color: #52677a;
+    line-height: 1.6;
+}
+
+/* EMERGENCY CONTACT */
+
+.emergency-contact {
+    background: #e8f4fb;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 14px;
+}
+
+.emergency-contact h2 {
+    color: #0878b9;
+}
+
+.contact-card {
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border-left: 6px solid #e34b4b;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.contact-card h1 {
+    color: #e34b4b;
+    font-size: 42px;
+}
+
+.contact-card p {
+    color: #52677a;
+}
+
+.call-button {
+    display: inline-block;
+    background: #0878b9;
+    color: white;
+    padding: 14px 22px;
+    margin-top: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.call-button:hover {
+    background: #055985;
+}
+
+.contact-note {
+    color: #52677a;
+    margin-top: 18px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0878b9;
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
+
+/* HIGH CONTRAST MODE */
+
+.high-contrast {
+    background: black !important;
+    color: white !important;
+}
+
+.high-contrast header,
+.high-contrast .card,
+.high-contrast .welcome,
+.high-contrast .accessibility,
+.high-contrast .location-checker,
+.high-contrast .map-section {
+    background: black !important;
+    color: white !important;
+}
+
+.high-contrast h1,
+.high-contrast h2,
+.high-contrast h3,
+.high-contrast p,
+.high-contrast a {
+    color: yellow !important;
+}
+
+.high-contrast .alert {
+    background: black !important;
+    border: 3px solid yellow;
+}
+
+.high-contrast button {
+    background: yellow;
+    color: black;
+    border: 2px solid white;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .safety-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 {
+        font-size: 28px;
+    }
+
+    main {
+        padding: 20px 4%;
+    }
+
+    #gpsMap {
+        height: 350px;
+    }
+
+    .location-checker input,
+    .location-checker button {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .map-section {
+        padding: 15px;
+        margin: 15px 0;
+    }
+}
+/* Emergency Contact Cards */
+
+.emergency-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.emergency-number-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    border-left: 5px solid #0878b9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.emergency-number-card h3 {
+    color: #18324b;
+    margin-bottom: 12px;
+}
+
+.emergency-number-card h1 {
+    color: #e05245;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.emergency-number-card p {
+    color: #555;
+    margin-bottom: 18px;
+}
+
+.emergency-number-card .call-button {
+    display: inline-block;
+    background: #0878b9;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.emergency-number-card .call-button:hover {
+    background: #065b8c;
+}
+
+@media (max-width: 768px) {
+    .emergency-contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .emergency-contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.relief-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+.relief-section button {
+    margin: 10px 0;
+}
+
+#reliefResults .card {
+    margin-top: 15px;
+    padding: 15px;
+    border-left: 4px solid #0878b9;
+}
+
+#reliefResults p {
+    line-height: 1.6;
+}
+/* Nearby Places */
+
+#nearbyPlaces {
+    margin-top: 25px;
+}
+
+.nearby-place-card {
+    background: #f1f7fb;
+    border: 1px solid #c9dce9;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.nearby-place-card strong {
+    display: block;
+    color: #0878b9;
+    margin-bottom: 8px;
+}
+
+.nearby-place-card button {
+    margin: 5px 5px 5px 0;
+    padding: 9px 14px;
+    background: #0878b9;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.nearby-place-card a {
+    color: #0878b9;
+    font-weight: bold;
+    margin-left: 8px;
+}
+/* RESCUE REQUEST SECTION */
+
+.rescue-section {
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.rescue-section h2 {
+    color: #d62828;
+}
+
+.rescue-section label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.rescue-section input,
+.rescue-section select,
+.rescue-section textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.rescue-section textarea {
+    min-height: 100px;
+}
+
+.rescue-section button {
+    margin-top: 15px;
+}
+
+#rescueResult {
+    margin-top: 20px;
+    padding: 15px;
+    overflow-wrap: anywhere;
+}
+
+.rescue-call {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff0f0;
+    border-radius: 10px;
+}
+
+.rescue-call a {
+    color: #d62828;
+    font-weight: bold;
+}
+/* ===== FLOODREACH EXTRA SECTIONS ===== */
+
+.extra-section {
+    padding: 45px 22px;
+    margin: 25px auto;
+    max-width: 1150px;
+    background: #eef6fb;
+    color: #18324b;
+    border-radius: 14px;
+}
+
+.extra-section h2 {
+    color: #0878b9;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.extra-section h3 {
+    color: #0878b9;
+    margin-top: 25px;
+}
+
+.extra-section > p {
+    line-height: 1.8;
+    text-align: center;
+}
+
+.forecast-search {
+    display: flex;
+    gap: 10px;
+    margin: 25px auto;
+    max-width: 650px;
+}
+
+.forecast-search input,
+.question-box input,
+.question-box select,
+.question-box textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #b8ccda;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.forecast-search button,
+.question-box button {
+    padding: 12px 20px;
+    background: #0878b9;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.forecast-periods {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.forecast-periods button {
+    background: #0878b9;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.forecast-periods button:hover,
+.forecast-search button:hover,
+.question-box button:hover {
+    background: #075b8b;
+}
+
+#forecastStatus {
+    text-align: center;
+    font-weight: bold;
+}
+
+.forecast-day {
+    background: white;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 9px;
+    border-left: 4px solid #0878b9;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+}
+
+.forecast-note {
+    background: #fff3cd;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.extra-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.extra-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.07);
+    border-top: 4px solid #0878b9;
+}
+
+.extra-card h4 {
+    color: #0878b9;
+    margin-top: 0;
+}
+
+.extra-card p {
+    line-height: 1.6;
+}
+
+.about-list {
+    line-height: 2;
+    padding-left: 25px;
+}
+
+.about-highlight {
+    background: #0878b9;
+    color: white;
+    padding: 22px;
+    margin-top: 30px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.about-highlight h3 {
+    color: white;
+}
+
+.question-box {
+    max-width: 750px;
+    margin: 25px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.question-box label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+.question-box textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.question-box button {
+    margin-top: 12px;
+}
+
+.answer-box {
+    margin-top: 18px;
+    padding: 16px;
+    background: #e4f3fc;
+    border-radius: 8px;
+    line-height: 1.7;
+}
+
+.help-item {
+    background: white;
+    padding: 15px 20px;
+    margin: 15px 0;
+    border-radius: 9px;
+    border-left: 4px solid #0878b9;
+}
+
+.help-item h3 {
+    margin-top: 5px;
+}
+
+.help-item p {
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .forecast-search {
+        flex-direction: column;
+    }
+
+    .extra-section {
+        padding: 28px 14px;
+    }
+
+    .extra-section h2 {
+        font-size: 23px;
+    }
+}
